@@ -17,4 +17,4 @@ python cleaner.py data/hammer-5-csv clean
 python analysis.py clean figures
 ```
 
-Clean data goes to `clean/` and graphs go to `figures/` (PNG).
+Clean data goes to `clean/` and graphs go to `figures/` (PNG) Sample Data included only 1000 rows of each input
