@@ -5,3 +5,8 @@
 data/
 __pycache__/
 .ipynb_checkpoints/
+clean/
+*.parquet
+.venv/
+venv/
+.DS_Store

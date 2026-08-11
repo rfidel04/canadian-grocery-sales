@@ -1,0 +1,72 @@
+sale events: 435,467
+
+=== Q1: price raised before the sale? ===
+  raised    89,126 / 435,467 = 0.205
+  lowered   13,748 / 435,467 = 0.032
+  unchanged 332,593 / 435,467 = 0.764
+  median(presale - baseline) = 0.0000
+  vendor x presale_change: chi2=2.81e+04, dof=14, p=< 1e-300
+
+=== Q2: is the sale price below baseline? ===
+  fake in 54,342 / 435,467 events = 0.125
+  (fake := sale price >= 99% of baseline)
+  median(baseline - sale) = 1.0000
+  vendor x fake: chi2=1.448e+04, dof=7, p=< 1e-300
+
+=== Q3: do grocers differ? ===
+Chi-squared: vendor × fake-sale
+fake_sale     real   fake
+vendor                   
+Galleria      1110    478
+Loblaws      71554   6710
+Metro        58002  10814
+NoFrills     64056   7889
+SaveOnFoods  70845  20223
+TandT        20093    856
+Voila        81403   6887
+Walmart      14062    485
+  chi2=1.448e+04, dof=7, p=< 1e-300
+
+Levene equal-variance: stat=402, p=< 1e-300
+normaltest (n=5000 sample): stat=2491, p=< 1e-300
+
+ANOVA: F=1127, p=< 1e-300
+n=435,467: assumption tests reject at this size,
+so we keep ANOVA via CLT (large n) and Tukey.
+
+Tukey HSD on discount depth:
+     Multiple Comparison of Means - Tukey HSD, FWER=0.05      
+==============================================================
+   group1      group2   meandiff p-adj   lower   upper  reject
+--------------------------------------------------------------
+   Galleria     Loblaws   0.0325    0.0    0.02  0.0451   True
+   Galleria       Metro  -0.0089 0.3892 -0.0214  0.0037  False
+   Galleria    NoFrills   0.0274    0.0  0.0148  0.0399   True
+   Galleria SaveOnFoods   0.0004    1.0 -0.0121  0.0129  False
+   Galleria       TandT   0.0626    0.0  0.0497  0.0755   True
+   Galleria       Voila   0.0425    0.0  0.0299   0.055   True
+   Galleria     Walmart   0.0585    0.0  0.0454  0.0715   True
+    Loblaws       Metro  -0.0414    0.0  -0.044 -0.0388   True
+    Loblaws    NoFrills  -0.0052    0.0 -0.0077 -0.0026   True
+    Loblaws SaveOnFoods  -0.0322    0.0 -0.0346 -0.0297   True
+    Loblaws       TandT   0.0301    0.0  0.0262  0.0339   True
+    Loblaws       Voila   0.0099    0.0  0.0075  0.0124   True
+    Loblaws     Walmart   0.0259    0.0  0.0214  0.0304   True
+      Metro    NoFrills   0.0362    0.0  0.0336  0.0389   True
+      Metro SaveOnFoods   0.0093    0.0  0.0068  0.0118   True
+      Metro       TandT   0.0715    0.0  0.0676  0.0754   True
+      Metro       Voila   0.0514    0.0  0.0488  0.0539   True
+      Metro     Walmart   0.0673    0.0  0.0628  0.0718   True
+   NoFrills SaveOnFoods   -0.027    0.0 -0.0294 -0.0245   True
+   NoFrills       TandT   0.0353    0.0  0.0314  0.0391   True
+   NoFrills       Voila   0.0151    0.0  0.0126  0.0176   True
+   NoFrills     Walmart   0.0311    0.0  0.0266  0.0356   True
+SaveOnFoods       TandT   0.0622    0.0  0.0584   0.066   True
+SaveOnFoods       Voila   0.0421    0.0  0.0397  0.0444   True
+SaveOnFoods     Walmart   0.0581    0.0  0.0536  0.0625   True
+      TandT       Voila  -0.0201    0.0  -0.024 -0.0163   True
+      TandT     Walmart  -0.0042 0.2567 -0.0095  0.0012  False
+      Voila     Walmart    0.016    0.0  0.0115  0.0204   True
+--------------------------------------------------------------
+
+figures written to figures/
